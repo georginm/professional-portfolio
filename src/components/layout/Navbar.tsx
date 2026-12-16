@@ -10,6 +10,7 @@ import ThemeToggle from '@/components/theme/ThemeToggle'
 
 import { profile } from '@/config/profile'
 import { getNavigationItems } from '@/config/navigation'
+import useScrollSpy from '@/components/layout/useScrollSpy'
 
 import {
   getAlternativeLocale,
@@ -34,6 +35,10 @@ export default function Navbar({
 }: NavbarProps): ReactNode {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
+  const headerRef = useRef<HTMLElement>(null)
+  const rowRef = useRef<HTMLDivElement>(null)
+  const { activeHref, isScrolled } = useScrollSpy(rowRef)
+
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   const navigationItems = getNavigationItems(navigation)
@@ -56,10 +61,29 @@ export default function Navbar({
       menuButtonRef.current?.focus()
     }
 
+    function handlePointerDown(event: PointerEvent): void {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      ) {
+        setIsMobileMenuOpen(false)
+      }
+    }
+
+    const desktop = window.matchMedia('(min-width: 80rem)')
+    function handleDesktopChange(): void {
+      if (desktop.matches) setIsMobileMenuOpen(false)
+    }
+
     document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
+    desktop.addEventListener('change', handleDesktopChange)
+    handleDesktopChange()
 
     return (): void => {
       document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
+      desktop.removeEventListener('change', handleDesktopChange)
     }
   }, [isMobileMenuOpen])
 
@@ -78,21 +102,17 @@ export default function Navbar({
 
   return (
     <header
-      className="
-        sticky top-0 z-50 w-full
-        border-b border-border/40
-        bg-background
-      "
+      ref={headerRef}
+      className={`sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none ${isScrolled ? 'shadow-sm' : ''}`}
     >
       <Container>
         <div
-          className="
-            flex h-16 items-center justify-between
-            gap-4 lg:h-20
-          "
+          ref={rowRef}
+          className={`flex h-16 items-center justify-between gap-4 transition-[height] duration-200 motion-reduce:transition-none ${isScrolled ? 'xl:h-16' : 'xl:h-20'}`}
         >
-          <Link
-            href={getLocalePath(locale)}
+          <a
+            href="#home"
+            aria-current={activeHref === '#home' ? 'location' : undefined}
             aria-label={`${profile.shortName} — ${navigation.home}`}
             onClick={closeMobileMenu}
             className="
@@ -104,23 +124,24 @@ export default function Navbar({
             <span aria-hidden="true" className="text-primary">
               .
             </span>
-          </Link>
+          </a>
 
           <nav
             aria-label={navigation.accessibilityLabel}
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-5 xl:flex"
           >
             {navigationItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="
-                  text-sm font-medium text-muted
-                  transition-colors hover:text-accent
-                  motion-reduce:transition-none
-                "
+                aria-current={activeHref === item.href ? 'location' : undefined}
+                className="relative flex min-h-11 items-center whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-accent aria-[current=location]:text-accent motion-reduce:transition-none"
               >
                 {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-1 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200 motion-reduce:transition-none ${activeHref === item.href ? 'scale-x-100' : 'scale-x-0'}`}
+                />
               </a>
             ))}
           </nav>
@@ -156,7 +177,7 @@ export default function Navbar({
               className="
                 flex h-11 w-11 items-center
                 justify-center rounded-button
-                hover:bg-surface lg:hidden
+                hover:bg-surface xl:hidden
               "
             >
               {isMobileMenuOpen ? (
@@ -172,18 +193,15 @@ export default function Navbar({
           id="mobile-navigation"
           aria-label={navigation.accessibilityLabel}
           hidden={!isMobileMenuOpen}
-          className="border-t border-border/40 py-4 lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto border-t border-border/40 py-4 motion-safe:transition-opacity motion-safe:starting:opacity-0 xl:hidden"
         >
           {navigationItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={closeMobileMenu}
-              className="
-                flex min-h-11 items-center rounded-button
-                px-3 text-sm font-medium text-muted
-                hover:bg-surface hover:text-accent
-              "
+              aria-current={activeHref === item.href ? 'location' : undefined}
+              className="flex min-h-11 items-center rounded-button px-3 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-accent aria-[current=location]:bg-surface aria-[current=location]:text-accent motion-reduce:transition-none"
             >
               {item.label}
             </a>

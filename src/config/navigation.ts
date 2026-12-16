@@ -10,12 +10,20 @@ export function getNavigationItems(
 ): NavigationItem[] {
   return [
     {
+      href: '#about',
+      label: navigation.about,
+    },
+    {
       href: '#experience',
       label: navigation.experience,
     },
     {
       href: '#case-studies',
       label: navigation.caseStudies,
+    },
+    {
+      href: '#skills',
+      label: navigation.skills,
     },
     {
       href: '#projects',

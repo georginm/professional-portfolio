@@ -21,6 +21,11 @@ export type CaseStudiesDictionary = Readonly<{
   outcomeLabel: string
   flowLabel: string
   additionalTitle: string
+  expandLabel: string
+  collapseLabel: string
+  previousContribution: string
+  nextContribution: string
+  carouselHint: string
   entries: Record<CaseStudyId, CaseStudyContent>
 }>
 
@@ -31,8 +36,10 @@ export type Dictionary = Readonly<{
   }
   navigation: {
     home: string
+    about: string
     experience: string
     caseStudies: string
+    skills: string
     projects: string
     contact: string
     language: string
@@ -58,6 +65,12 @@ export type Dictionary = Readonly<{
     paragraphs: readonly string[]
     educationLabel: string
     degree: string
+    languagesLabel: string
+    portuguese: string
+    nativeLevel: string
+    english: string
+    englishLevel: string
+    englishAssessment: string
   }
   experience: {
     title: string
@@ -76,6 +89,8 @@ export type Dictionary = Readonly<{
   skills: {
     title: string
     description: string
+    coreStack: string
+    professionalSkills: string
     groups: Record<SkillGroup, string>
     personalProjects: string
     currentlyLearning: string
@@ -88,7 +103,9 @@ export type Dictionary = Readonly<{
   contact: {
     title: string
     description: string
+    emailLabel: string
     resumeTitle: string
+    resumeDescription: string
     resumePortuguese: string
     resumeEnglish: string
   }
