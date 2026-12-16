@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import Section from '@/components/layout/Section'
 import Reveal from '@/components/layout/Reveal'
 import CaseStudyFlow from './CaseStudyFlow'
+import ContributionCarousel from './ContributionCarousel'
+import ContributionCard from './ContributionCard'
 import { caseStudies, type CaseStudy } from '@/config/caseStudies'
 import type { CaseStudiesDictionary } from '@/i18n/types'
 
@@ -14,89 +16,6 @@ type CaseStudyArticleProps = Readonly<{
   study: CaseStudy
   dictionary: CaseStudiesDictionary
 }>
-
-function CaseStudyArticle({
-  study,
-  dictionary,
-}: CaseStudyArticleProps): ReactNode {
-  const content = dictionary.entries[study.id]
-  const titleId = `${study.id}-title`
-
-  return (
-    <article aria-labelledby={titleId} className="min-w-0">
-      <p className="text-sm font-semibold text-accent">{study.company}</p>
-      <h3
-        id={titleId}
-        className="mt-2 font-heading text-xl font-bold tracking-tight md:text-2xl"
-      >
-        {content.title}
-      </h3>
-
-      <div
-        className={
-          study.featured
-            ? 'mt-6 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'
-            : 'mt-5 space-y-5'
-        }
-      >
-        <div className="space-y-5">
-          <div>
-            <h4 className="font-semibold">{dictionary.contextLabel}</h4>
-            <p className="mt-2 leading-relaxed text-muted">{content.context}</p>
-          </div>
-          <div>
-            <h4 className="font-semibold">{dictionary.contributionLabel}</h4>
-            <p className="mt-2 leading-relaxed text-muted">
-              {content.contribution}
-            </p>
-          </div>
-          <div>
-            <h4 className="font-semibold">{dictionary.outcomeLabel}</h4>
-            <p className="mt-2 leading-relaxed text-muted">{content.outcome}</p>
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <div className="rounded-card border border-border/50 bg-surface p-5 md:p-6">
-            <p className="font-heading text-2xl font-bold text-accent">
-              {content.highlight}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {content.highlightDetail}
-            </p>
-          </div>
-
-          {content.flow && (
-            <div>
-              <h4 className="text-sm font-semibold">{dictionary.flowLabel}</h4>
-              <ol className="mt-3 space-y-2 border-l border-border pl-4">
-                {content.flow.map((step, index) => (
-                  <li key={step} className="flex items-baseline gap-3 text-sm">
-                    <span aria-hidden="true" className="font-mono text-accent">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {study.technologies.map((technology) => (
-          <li
-            key={technology}
-            className="rounded-md bg-surface px-3 py-1.5 text-sm font-medium"
-          >
-            {technology}
-          </li>
-        ))}
-      </ul>
-    </article>
-  )
-}
 
 function FeaturedCaseStudy({
   study,
@@ -200,18 +119,23 @@ export default function CaseStudies({
         ))}
       </div>
 
-      <div className="mt-14 border-t border-border/50 pt-10">
-        <p className="font-heading text-xl font-semibold md:text-2xl">
-          {dictionary.additionalTitle}
-        </p>
-        <div className="mt-8 grid gap-10 lg:grid-cols-2">
+      <Reveal className="mt-14 border-t border-border/50 pt-10">
+        <ContributionCarousel
+          title={dictionary.additionalTitle}
+          hint={dictionary.carouselHint}
+          previousLabel={dictionary.previousContribution}
+          nextLabel={dictionary.nextContribution}
+        >
           {additionalStudies.map((study) => (
-            <Reveal key={study.id}>
-              <CaseStudyArticle study={study} dictionary={dictionary} />
-            </Reveal>
+            <li
+              key={study.id}
+              className="flex min-w-0 shrink-0 basis-[86%] snap-start sm:basis-[calc((100%_-_1rem)/2)] lg:basis-[calc((100%_-_2rem)/3)]"
+            >
+              <ContributionCard study={study} dictionary={dictionary} />
+            </li>
           ))}
-        </div>
-      </div>
+        </ContributionCarousel>
+      </Reveal>
     </Section>
   )
 }

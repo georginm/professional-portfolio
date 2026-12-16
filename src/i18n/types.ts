@@ -23,6 +23,9 @@ export type CaseStudiesDictionary = Readonly<{
   additionalTitle: string
   expandLabel: string
   collapseLabel: string
+  previousContribution: string
+  nextContribution: string
+  carouselHint: string
   entries: Record<CaseStudyId, CaseStudyContent>
 }>
 
