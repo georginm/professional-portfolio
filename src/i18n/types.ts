@@ -101,7 +101,9 @@ export type Dictionary = Readonly<{
   contact: {
     title: string
     description: string
+    emailLabel: string
     resumeTitle: string
+    resumeDescription: string
     resumePortuguese: string
     resumeEnglish: string
   }

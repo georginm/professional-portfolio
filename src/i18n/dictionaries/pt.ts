@@ -119,8 +119,10 @@ const dictionary = {
   contact: {
     title: 'Vamos conversar?',
     description:
-      'Estou aberto a oportunidades de engenharia de software no Brasil e no exterior. Entre em contato pelo LinkedIn ou conheça meu trabalho no GitHub.',
+      'Estou aberto a oportunidades de engenharia de software no Brasil e no exterior. Escolha um dos canais abaixo para entrar em contato ou conhecer meu trabalho.',
+    emailLabel: 'E-mail',
     resumeTitle: 'Currículo profissional',
+    resumeDescription: 'Escolha a versão do currículo que deseja baixar.',
     resumePortuguese: 'Português — PDF',
     resumeEnglish: 'Inglês — PDF',
   },

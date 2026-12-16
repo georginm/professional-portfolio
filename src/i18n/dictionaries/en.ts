@@ -119,8 +119,10 @@ const dictionary = {
   contact: {
     title: 'Let’s connect',
     description:
-      'I am open to software engineering opportunities in Brazil and internationally. Connect with me on LinkedIn or explore my work on GitHub.',
+      'I am open to software engineering opportunities in Brazil and internationally. Choose one of the channels below to get in touch or explore my work.',
+    emailLabel: 'Email',
     resumeTitle: 'Professional resume',
+    resumeDescription: 'Choose the resume version you would like to download.',
     resumePortuguese: 'Portuguese — PDF',
     resumeEnglish: 'English — PDF',
   },
