@@ -1,6 +1,7 @@
 import type { CaseStudyId } from '@/config/caseStudies'
 import type { ExperienceId } from '@/config/experience'
 import type { SkillGroup } from '@/config/skills'
+import type { ProjectId } from '@/config/projects'
 
 export type CaseStudyContent = Readonly<{
   title: string
@@ -78,5 +79,21 @@ export type Dictionary = Readonly<{
     groups: Record<SkillGroup, string>
     personalProjects: string
     currentlyLearning: string
+  }
+  projects: {
+    title: string
+    description: string
+    entries: Record<ProjectId, { description: string; linkLabel: string }>
+  }
+  contact: {
+    title: string
+    description: string
+    resumeTitle: string
+    resumePortuguese: string
+    resumeEnglish: string
+  }
+  footer: {
+    backToTop: string
+    tagline: string
   }
 }>

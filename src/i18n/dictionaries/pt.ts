@@ -95,6 +95,31 @@ const dictionary = {
     personalProjects: 'Experiência em projetos pessoais',
     currentlyLearning: 'Em estudo',
   },
+
+  projects: {
+    title: 'Projetos pessoais',
+    description:
+      'Projetos próprios que demonstram minha abordagem ao desenvolvimento e à entrega de software.',
+    entries: {
+      portfolio: {
+        description:
+          'Este portfólio profissional, construído com renderização estática, internacionalização, preferência de tema, testes automatizados e validações contínuas no GitHub Actions.',
+        linkLabel: 'Ver código-fonte',
+      },
+    },
+  },
+  contact: {
+    title: 'Vamos conversar?',
+    description:
+      'Estou aberto a oportunidades de engenharia de software no Brasil e no exterior. Entre em contato pelo LinkedIn ou conheça meu trabalho no GitHub.',
+    resumeTitle: 'Currículo profissional',
+    resumePortuguese: 'Português — PDF',
+    resumeEnglish: 'Inglês — PDF',
+  },
+  footer: {
+    backToTop: 'Voltar ao início',
+    tagline: 'Engenheiro de Software Full Stack',
+  },
 } satisfies Dictionary
 
 export default dictionary

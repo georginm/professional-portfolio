@@ -95,6 +95,31 @@ const dictionary = {
     personalProjects: 'Personal project experience',
     currentlyLearning: 'Currently learning',
   },
+
+  projects: {
+    title: 'Personal projects',
+    description:
+      'Independent projects that demonstrate my approach to building and delivering software.',
+    entries: {
+      portfolio: {
+        description:
+          'This professional portfolio, built with static rendering, internationalization, theme preferences, automated tests, and continuous validation through GitHub Actions.',
+        linkLabel: 'View source code',
+      },
+    },
+  },
+  contact: {
+    title: 'Let’s connect',
+    description:
+      'I am open to software engineering opportunities in Brazil and internationally. Connect with me on LinkedIn or explore my work on GitHub.',
+    resumeTitle: 'Professional resume',
+    resumePortuguese: 'Portuguese — PDF',
+    resumeEnglish: 'English — PDF',
+  },
+  footer: {
+    backToTop: 'Back to top',
+    tagline: 'Full Stack Software Engineer',
+  },
 } satisfies Dictionary
 
 export default dictionary

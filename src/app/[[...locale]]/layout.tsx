@@ -45,6 +45,7 @@ export async function generateMetadata({
 
   const dictionary = await getDictionary(locale)
   const { title, description } = dictionary.seo
+  const socialImage = `/social/portfolio-${locale}.png`
 
   return {
     metadataBase: siteUrl,
@@ -53,6 +54,7 @@ export async function generateMetadata({
     description,
 
     authors: [{ name: profile.name }],
+    icons: { icon: '/portfolio-icon.svg' },
 
     robots: {
       index: isIndexable,
@@ -76,6 +78,13 @@ export async function generateMetadata({
       description,
       locale: locale === 'pt' ? 'pt_BR' : 'en_US',
       alternateLocale: [locale === 'pt' ? 'en_US' : 'pt_BR'],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [socialImage],
     },
   }
 }
