@@ -58,6 +58,12 @@ export type Dictionary = Readonly<{
     paragraphs: readonly string[]
     educationLabel: string
     degree: string
+    languagesLabel: string
+    portuguese: string
+    nativeLevel: string
+    english: string
+    englishLevel: string
+    englishAssessment: string
   }
   experience: {
     title: string

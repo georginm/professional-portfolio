@@ -39,12 +39,18 @@ const dictionary = {
   about: {
     title: 'Sobre mim',
     paragraphs: [
-      'Sou engenheiro de software Full Stack com mais de seis anos de experiência profissional em tecnologia, incluindo desenvolvimento de software nos setores financeiro e de telecomunicações.',
+      'Sou engenheiro de software Full Stack com experiência profissional em tecnologia e desenvolvimento de software nos setores financeiro e de telecomunicações.',
       'Minha atuação combina desenvolvimento backend e frontend, arquitetura de sistemas distribuídos, serviços em nuvem e processamento de dados. Tenho experiência em transformar requisitos de negócio em soluções confiáveis, escaláveis e sustentáveis.',
       'Além da implementação, participo do desenho de soluções, decisões arquiteturais, revisões de código e compartilhamento de conhecimento com outros desenvolvedores.',
     ],
     educationLabel: 'Formação acadêmica',
     degree: 'Bacharelado em Tecnologia da Informação — UFERSA, 2023',
+    languagesLabel: 'Idiomas',
+    portuguese: 'Português',
+    nativeLevel: 'Nativo',
+    english: 'Inglês',
+    englishLevel: 'B2',
+    englishAssessment: 'Intermediário superior · Autoavaliação',
   },
 
   experience: {

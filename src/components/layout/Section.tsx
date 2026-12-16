@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Container from '@/components/layout/Container'
+import Reveal from '@/components/layout/Reveal'
 
 type SectionProps = Readonly<{
   id: string
@@ -23,7 +24,7 @@ export default function Section({
       className="border-t border-border/50 py-(--section-spacing-mobile) md:py-(--section-spacing-tablet) lg:py-(--section-spacing-desktop)"
     >
       <Container>
-        <div className="mb-10 md:mb-14">
+        <Reveal className="mb-10 md:mb-14">
           <div
             aria-hidden="true"
             className="mb-4 h-1 w-10 rounded-full bg-primary"
@@ -39,8 +40,8 @@ export default function Section({
               {description}
             </p>
           )}
-        </div>
-        {children}
+        </Reveal>
+        <Reveal>{children}</Reveal>
       </Container>
     </section>
   )

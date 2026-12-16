@@ -39,12 +39,18 @@ const dictionary = {
   about: {
     title: 'About me',
     paragraphs: [
-      'I am a Full Stack Software Engineer with over six years of professional experience in technology, including software development in the financial services and telecommunications industries.',
+      'I am a Full Stack Software Engineer with professional experience in technology and software development in the financial services and telecommunications industries.',
       'My work combines backend and frontend development, distributed systems architecture, cloud services, and data processing. I have experience turning business requirements into reliable, scalable, and maintainable software solutions.',
       'Beyond implementation, I contribute to solution design, architectural decisions, code reviews, and knowledge sharing with fellow engineers.',
     ],
     educationLabel: 'Education',
     degree: "Bachelor's Degree in Information Technology — UFERSA, 2023",
+    languagesLabel: 'Languages',
+    portuguese: 'Portuguese',
+    nativeLevel: 'Native',
+    english: 'English',
+    englishLevel: 'B2',
+    englishAssessment: 'Upper intermediate · Self-assessed',
   },
 
   experience: {
