@@ -1,4 +1,5 @@
 import type { Dictionary } from '@/i18n/types'
+import caseStudies from './caseStudies.pt'
 
 const dictionary = {
   seo: {
@@ -33,6 +34,66 @@ const dictionary = {
     experienceLabel: 'Anos de experiência em tecnologia',
     industriesLabel: 'Experiência em',
     industries: 'Fintech e Telecom',
+  },
+
+  about: {
+    title: 'Sobre mim',
+    paragraphs: [
+      'Sou engenheiro de software Full Stack com mais de seis anos de experiência profissional em tecnologia, incluindo desenvolvimento de software nos setores financeiro e de telecomunicações.',
+      'Minha atuação combina desenvolvimento backend e frontend, arquitetura de sistemas distribuídos, serviços em nuvem e processamento de dados. Tenho experiência em transformar requisitos de negócio em soluções confiáveis, escaláveis e sustentáveis.',
+      'Além da implementação, participo do desenho de soluções, decisões arquiteturais, revisões de código e compartilhamento de conhecimento com outros desenvolvedores.',
+    ],
+    educationLabel: 'Formação acadêmica',
+    degree: 'Bacharelado em Tecnologia da Informação — UFERSA, 2023',
+  },
+
+  experience: {
+    title: 'Experiência profissional',
+    present: 'Atual',
+    entries: {
+      ewally: {
+        role: 'Engenheiro de Software Full Stack — Pleno',
+        industry: 'Fintech',
+        description:
+          'Desenvolvimento e evolução de soluções financeiras, sistemas internos, plataformas administrativas, integrações e automação de processos.',
+        highlights: [
+          'Desenvolvimento de aplicações backend e frontend utilizando arquiteturas serverless e orientadas a eventos.',
+          'Implementação e otimização de processos de geração de relatórios financeiros e regulatórios.',
+          'Desenvolvimento de integrações, bibliotecas compartilhadas e automações operacionais.',
+          'Participação em decisões arquiteturais, revisões de código e orientação técnica de desenvolvedores.',
+        ],
+      },
+      brisanet: {
+        role: 'Desenvolvedor Full Stack — Júnior',
+        industry: 'Telecomunicações',
+        description:
+          'Desenvolvimento de sistemas de telefonia VoIP e aplicações utilizadas em operações de atendimento ao cliente.',
+        highlights: [
+          'Desenvolvimento e manutenção de soluções de telefonia utilizando Asterisk, PHP e AGI.',
+          'Implementação de funcionalidades em plataformas administrativas e de atendimento.',
+          'Idealização e desenvolvimento de um MVP para gerenciamento centralizado de configurações de telefonia.',
+          'Implementação de soluções de contingência para continuidade operacional.',
+        ],
+      },
+    },
+  },
+
+  caseStudies,
+
+  skills: {
+    title: 'Competências técnicas',
+    description:
+      'Tecnologias, ferramentas e práticas de engenharia utilizadas ao longo da minha experiência profissional.',
+    groups: {
+      backend: 'Backend',
+      frontend: 'Frontend',
+      cloud: 'Cloud e DevOps',
+      databases: 'Bancos de dados',
+      architecture: 'Arquitetura, qualidade e segurança',
+      telecommunications: 'Telecomunicações',
+    },
+    personalProjects: 'Experiência em projetos pessoais',
+    currentlyLearning: 'Em estudo',
   },
 } satisfies Dictionary
 

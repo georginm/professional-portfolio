@@ -3,6 +3,10 @@ import { notFound } from 'next/navigation'
 
 import Navbar from '@/components/layout/Navbar'
 import Hero from '@/components/sections/Hero'
+import About from '@/components/sections/About'
+import Experience from '@/components/sections/Experience'
+import CaseStudies from '@/components/sections/CaseStudies'
+import Skills from '@/components/sections/Skills'
 
 import { resolveLocale, type LocaleParams } from '@/i18n/config'
 
@@ -46,6 +50,10 @@ export default async function Home({ params }: HomeProps): Promise<ReactNode> {
 
       <main id="main-content" tabIndex={-1}>
         <Hero dictionary={dictionary.hero} locale={locale} />
+        <About dictionary={dictionary.about} />
+        <Experience dictionary={dictionary.experience} locale={locale} />
+        <CaseStudies dictionary={dictionary.caseStudies} />
+        <Skills dictionary={dictionary.skills} />
       </main>
     </>
   )

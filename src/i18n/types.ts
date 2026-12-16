@@ -1,3 +1,28 @@
+import type { CaseStudyId } from '@/config/caseStudies'
+import type { ExperienceId } from '@/config/experience'
+import type { SkillGroup } from '@/config/skills'
+
+export type CaseStudyContent = Readonly<{
+  title: string
+  context: string
+  contribution: string
+  outcome: string
+  highlight: string
+  highlightDetail: string
+  flow?: readonly string[]
+}>
+
+export type CaseStudiesDictionary = Readonly<{
+  title: string
+  description: string
+  contextLabel: string
+  contributionLabel: string
+  outcomeLabel: string
+  flowLabel: string
+  additionalTitle: string
+  entries: Record<CaseStudyId, CaseStudyContent>
+}>
+
 export type Dictionary = Readonly<{
   seo: {
     title: string
@@ -26,5 +51,32 @@ export type Dictionary = Readonly<{
     experienceLabel: string
     industriesLabel: string
     industries: string
+  }
+  about: {
+    title: string
+    paragraphs: readonly string[]
+    educationLabel: string
+    degree: string
+  }
+  experience: {
+    title: string
+    present: string
+    entries: Record<
+      ExperienceId,
+      {
+        role: string
+        industry: string
+        description: string
+        highlights: readonly string[]
+      }
+    >
+  }
+  caseStudies: CaseStudiesDictionary
+  skills: {
+    title: string
+    description: string
+    groups: Record<SkillGroup, string>
+    personalProjects: string
+    currentlyLearning: string
   }
 }>
