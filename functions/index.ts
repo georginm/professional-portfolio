@@ -1,8 +1,5 @@
-import { getLocaleByCountry } from '../src/i18n/config'
-
-import {
-  getLocalePreference,
-} from '../src/i18n/preferences'
+import { getLocalePath } from '../src/i18n/config'
+import { resolveVisitorLocale } from '../src/i18n/preferences'
 
 type CloudflareRequest = Request & {
   cf?: {
@@ -10,9 +7,9 @@ type CloudflareRequest = Request & {
   }
 }
 
-type RequestContext = {
+type RequestContext = Readonly<{
   request: CloudflareRequest
-}
+}>
 
 export function onRequestGet({
   request,
@@ -20,17 +17,14 @@ export function onRequestGet({
   const cookies =
     request.headers.get('Cookie') ?? ''
 
-  const preferredLocale =
-    getLocalePreference(cookies)
-
-  const country = request.cf?.country
-
-  const locale =
-    preferredLocale ?? getLocaleByCountry(country)
+  const locale = resolveVisitorLocale(
+    cookies,
+    request.cf?.country,
+  )
 
   const url = new URL(request.url)
 
-  url.pathname = `/${locale}`
+  url.pathname = getLocalePath(locale)
 
   return new Response(null, {
     status: 302,

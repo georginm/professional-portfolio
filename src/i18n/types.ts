@@ -13,6 +13,7 @@ export type Dictionary = Readonly<{
     openMenu: string
     closeMenu: string
     accessibilityLabel: string
+    skipToContent: string
   }
   theme: {
     toggle: string

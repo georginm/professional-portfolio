@@ -29,12 +29,27 @@ export default async function Home({
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="
+          fixed top-4 left-4 z-[60]
+          -translate-y-[200%]
+          rounded-button bg-foreground
+          px-4 py-3 text-sm font-semibold
+          text-background
+          focus:translate-y-0
+        "
+      >
+        {dictionary.navigation.skipToContent}
+      </a>
+
       <Navbar
-        dictionary={dictionary}
+        navigation={dictionary.navigation}
+        theme={dictionary.theme}
         locale={locale}
       />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero
           dictionary={dictionary.hero}
           locale={locale}

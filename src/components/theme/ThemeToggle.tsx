@@ -43,9 +43,10 @@ export default function ThemeToggle({
         border
         border-border
         bg-surface
-        text-primary
+        text-accent
         transition-colors
         hover:bg-primary/10
+        motion-reduce:transition-none
       "
     >
       <span className="dark:hidden">

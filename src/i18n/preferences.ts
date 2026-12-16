@@ -1,4 +1,5 @@
 import {
+  getLocaleByCountry,
   isLocale,
   type Locale,
 } from './config'
@@ -30,5 +31,15 @@ export function setLocalePreference(
     localeCookieName,
     locale,
     localeCookieMaxAge,
+  )
+}
+
+export function resolveVisitorLocale(
+  cookies: string,
+  country?: string,
+): Locale {
+  return (
+    getLocalePreference(cookies) ??
+    getLocaleByCountry(country)
   )
 }
