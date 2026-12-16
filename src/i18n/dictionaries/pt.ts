@@ -10,8 +10,10 @@ const dictionary = {
 
   navigation: {
     home: 'Início',
+    about: 'Sobre mim',
     experience: 'Experiência',
     caseStudies: 'Estudos de caso',
+    skills: 'Competências',
     projects: 'Projetos',
     contact: 'Contato',
     language: 'EN — Visualizar em inglês',

@@ -25,7 +25,12 @@ type ContactLink = Readonly<{
   primary?: boolean
 }>
 
-function ContactChannel({ label, href, icon, primary }: ContactLink): ReactNode {
+function ContactChannel({
+  label,
+  href,
+  icon,
+  primary,
+}: ContactLink): ReactNode {
   const style = primary
     ? 'border-action bg-action text-white hover:border-action-hover hover:bg-action-hover'
     : 'border-border/60 hover:border-accent/60 hover:bg-surface'
@@ -114,7 +119,11 @@ export default function Contact({ dictionary }: ContactProps): ReactNode {
                     download
                     className="flex min-h-14 items-center gap-3 rounded-button border border-border/60 bg-background px-4 py-3 text-sm font-semibold text-accent transition-colors hover:border-accent/60 motion-reduce:transition-none"
                   >
-                    <FilePdf aria-hidden="true" size={24} className="shrink-0" />
+                    <FilePdf
+                      aria-hidden="true"
+                      size={24}
+                      className="shrink-0"
+                    />
                     <span className="flex-1">{resume.label}</span>
                     <DownloadSimple
                       aria-hidden="true"

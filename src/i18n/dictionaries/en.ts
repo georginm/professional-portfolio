@@ -10,8 +10,10 @@ const dictionary = {
 
   navigation: {
     home: 'Home',
+    about: 'About',
     experience: 'Experience',
     caseStudies: 'Case studies',
+    skills: 'Skills',
     projects: 'Projects',
     contact: 'Contact',
     language: 'PT — View in Portuguese',

@@ -36,8 +36,10 @@ export type Dictionary = Readonly<{
   }
   navigation: {
     home: string
+    about: string
     experience: string
     caseStudies: string
+    skills: string
     projects: string
     contact: string
     language: string

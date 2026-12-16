@@ -31,9 +31,11 @@ const groupIcons: Record<SkillListProps['icon'], string> = {
   backend: 'm8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18',
   frontend: 'M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01',
   cloud: 'M6 18a4 4 0 0 1-1-7.87A6 6 0 0 1 16.7 9 4.5 4.5 0 0 1 18 18H6Z',
-  databases: 'M4 6c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4-8-1.8-8-4Zm0 0v6c0 2.2 3.6 4 8 4s8-1.8 8-4V6M4 12v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6',
+  databases:
+    'M4 6c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4-8-1.8-8-4Zm0 0v6c0 2.2 3.6 4 8 4s8-1.8 8-4V6M4 12v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6',
   architecture: 'M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Zm-4 10 3 3 5-6',
-  telecommunications: 'M3 3h5l2 6-3 2c1 3 3 5 6 6l2-3 6 2v5h-3C9 21 3 15 3 6V3Z',
+  telecommunications:
+    'M3 3h5l2 6-3 2c1 3 3 5 6 6l2-3 6 2v5h-3C9 21 3 15 3 6V3Z',
   projects: 'M3 7h7l2 2h9v11H3V7Z',
   learning: 'M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4V5Zm8 2v14',
 }
