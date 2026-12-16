@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Georginis Matheus Nascimento',
   shortName: 'Georginis',
-  yearsOfExperience: '6+',
+  careerStart: { year: 2020, month: 8 },
 
   coreTechnologies: ['Node.js', 'TypeScript', 'React', 'Next.js', 'AWS'],
 
