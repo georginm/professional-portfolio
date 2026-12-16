@@ -9,6 +9,8 @@ const caseStudies = {
   outcomeLabel: 'Outcome',
   flowLabel: 'Conceptual workflow',
   additionalTitle: 'Additional contributions',
+  expandLabel: 'Explore case study',
+  collapseLabel: 'Collapse details',
   entries: {
     'serverless-reporting': {
       title: 'Large-scale serverless report processing',

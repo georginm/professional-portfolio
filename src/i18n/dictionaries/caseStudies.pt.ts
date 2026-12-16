@@ -9,6 +9,8 @@ const caseStudies = {
   outcomeLabel: 'Resultado',
   flowLabel: 'Fluxo conceitual',
   additionalTitle: 'Outras contribuições',
+  expandLabel: 'Explorar estudo de caso',
+  collapseLabel: 'Recolher detalhes',
   entries: {
     'serverless-reporting': {
       title: 'Processamento de relatórios em larga escala',

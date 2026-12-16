@@ -21,6 +21,8 @@ export type CaseStudiesDictionary = Readonly<{
   outcomeLabel: string
   flowLabel: string
   additionalTitle: string
+  expandLabel: string
+  collapseLabel: string
   entries: Record<CaseStudyId, CaseStudyContent>
 }>
 
