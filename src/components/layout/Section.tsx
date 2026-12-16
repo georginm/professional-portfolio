@@ -6,6 +6,7 @@ type SectionProps = Readonly<{
   id: string
   title: string
   description?: string
+  animateContent?: boolean
   children: ReactNode
 }>
 
@@ -13,6 +14,7 @@ export default function Section({
   id,
   title,
   description,
+  animateContent = true,
   children,
 }: SectionProps): ReactNode {
   const titleId = `${id}-title`
@@ -41,7 +43,7 @@ export default function Section({
             </p>
           )}
         </Reveal>
-        <Reveal>{children}</Reveal>
+        {animateContent ? <Reveal>{children}</Reveal> : children}
       </Container>
     </section>
   )
