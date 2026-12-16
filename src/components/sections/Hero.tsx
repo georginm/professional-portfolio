@@ -12,10 +12,7 @@ type HeroProps = Readonly<{
   locale: Locale
 }>
 
-export default function Hero({
-  dictionary,
-  locale,
-}: HeroProps): ReactNode {
+export default function Hero({ dictionary, locale }: HeroProps): ReactNode {
   return (
     <section
       id="home"
@@ -66,19 +63,17 @@ export default function Hero({
                 mt-7 flex flex-wrap gap-2
               "
             >
-              {profile.coreTechnologies.map(
-                (technology) => (
-                  <li
-                    key={technology}
-                    className="
+              {profile.coreTechnologies.map((technology) => (
+                <li
+                  key={technology}
+                  className="
                       rounded-md bg-surface
                       px-3 py-2 text-sm font-medium
                     "
-                  >
-                    {technology}
-                  </li>
-                ),
-              )}
+                >
+                  {technology}
+                </li>
+              ))}
             </ul>
 
             <div

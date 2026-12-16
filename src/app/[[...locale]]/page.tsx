@@ -4,10 +4,7 @@ import { notFound } from 'next/navigation'
 import Navbar from '@/components/layout/Navbar'
 import Hero from '@/components/sections/Hero'
 
-import {
-  resolveLocale,
-  type LocaleParams,
-} from '@/i18n/config'
+import { resolveLocale, type LocaleParams } from '@/i18n/config'
 
 import { getDictionary } from '@/i18n/getDictionary'
 
@@ -15,9 +12,7 @@ type HomeProps = Readonly<{
   params: Promise<LocaleParams>
 }>
 
-export default async function Home({
-  params,
-}: HomeProps): Promise<ReactNode> {
+export default async function Home({ params }: HomeProps): Promise<ReactNode> {
   const { locale: segments } = await params
   const locale = resolveLocale(segments)
 
@@ -50,10 +45,7 @@ export default async function Home({
       />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero
-          dictionary={dictionary.hero}
-          locale={locale}
-        />
+        <Hero dictionary={dictionary.hero} locale={locale} />
       </main>
     </>
   )

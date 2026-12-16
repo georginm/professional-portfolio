@@ -3,12 +3,7 @@
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import Link from 'next/link'
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import Container from '@/components/layout/Container'
 import ThemeToggle from '@/components/theme/ThemeToggle'
@@ -37,8 +32,7 @@ export default function Navbar({
   theme,
   locale,
 }: NavbarProps): ReactNode {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] =
-    useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -65,10 +59,7 @@ export default function Navbar({
     document.addEventListener('keydown', handleKeyDown)
 
     return (): void => {
-      document.removeEventListener(
-        'keydown',
-        handleKeyDown,
-      )
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isMobileMenuOpen])
 
@@ -110,10 +101,7 @@ export default function Navbar({
             "
           >
             {profile.shortName}
-            <span
-              aria-hidden="true"
-              className="text-primary"
-            >
+            <span aria-hidden="true" className="text-primary">
               .
             </span>
           </Link>
@@ -162,9 +150,7 @@ export default function Navbar({
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={
-                isMobileMenuOpen
-                  ? navigation.closeMenu
-                  : navigation.openMenu
+                isMobileMenuOpen ? navigation.closeMenu : navigation.openMenu
               }
               onClick={toggleMobileMenu}
               className="

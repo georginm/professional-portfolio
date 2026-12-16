@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (
   &:where([data-theme="dark"], [data-theme="dark"] *)
@@ -54,7 +54,7 @@
   color-scheme: light;
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   --background: #071b3f;
   --surface: #405779;
   --foreground: #f8fbff;

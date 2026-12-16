@@ -1,7 +1,4 @@
-export function getCookieValue(
-  cookies: string,
-  name: string,
-): string | null {
+export function getCookieValue(cookies: string, name: string): string | null {
   const prefix = `${name}=`
 
   const cookie = cookies
@@ -14,30 +11,18 @@ export function getCookieValue(
   }
 
   try {
-    return decodeURIComponent(
-      cookie.slice(prefix.length),
-    )
+    return decodeURIComponent(cookie.slice(prefix.length))
   } catch {
     return null
   }
 }
 
-export function setCookie(
-  name: string,
-  value: string,
-  maxAge: number,
-): void {
-  if (
-    typeof window === 'undefined' ||
-    typeof document === 'undefined'
-  ) {
+export function setCookie(name: string, value: string, maxAge: number): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
     return
   }
 
-  const secure =
-    window.location.protocol === 'https:'
-      ? '; Secure'
-      : ''
+  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
 
   try {
     document.cookie =

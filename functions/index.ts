@@ -11,16 +11,10 @@ type RequestContext = Readonly<{
   request: CloudflareRequest
 }>
 
-export function onRequestGet({
-  request,
-}: RequestContext): Response {
-  const cookies =
-    request.headers.get('Cookie') ?? ''
+export function onRequestGet({ request }: RequestContext): Response {
+  const cookies = request.headers.get('Cookie') ?? ''
 
-  const locale = resolveVisitorLocale(
-    cookies,
-    request.cf?.country,
-  )
+  const locale = resolveVisitorLocale(cookies, request.cf?.country)
 
   const url = new URL(request.url)
 

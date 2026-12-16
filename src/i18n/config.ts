@@ -12,15 +12,10 @@ export function isLocale(value: unknown): value is Locale {
   return value === 'pt' || value === 'en'
 }
 
-export function resolveLocale(
-  segments?: string[],
-): Locale | null {
+export function resolveLocale(segments?: string[]): Locale | null {
   // The static root is a fallback for environments
   // where the Cloudflare redirect is unavailable.
-  if (
-    !segments?.length ||
-    (segments.length === 1 && segments[0] === '')
-  ) {
+  if (!segments?.length || (segments.length === 1 && segments[0] === '')) {
     return 'pt'
   }
 
@@ -53,7 +48,5 @@ export function getStaticLocaleParams(): LocaleParams[] {
 }
 
 export function getLocaleByCountry(country?: string): Locale {
-  return country?.toUpperCase() === 'BR'
-    ? 'pt'
-    : defaultLocale
+  return country?.toUpperCase() === 'BR' ? 'pt' : defaultLocale
 }

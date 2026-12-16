@@ -1,9 +1,6 @@
 'use client'
 
-import {
-  MoonIcon,
-  SunIcon,
-} from '@phosphor-icons/react'
+import { MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { useTheme } from '@teispace/next-themes'
 import type { ReactNode } from 'react'
 
@@ -15,14 +12,11 @@ type ThemeToggleProps = Readonly<{
   labels: ThemeToggleLabels
 }>
 
-export default function ThemeToggle({
-  labels,
-}: ThemeToggleProps): ReactNode {
+export default function ThemeToggle({ labels }: ThemeToggleProps): ReactNode {
   const { resolvedTheme, setTheme } = useTheme()
 
   function handleToggle(): void {
-    const nextTheme =
-      resolvedTheme === 'dark' ? 'light' : 'dark'
+    const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
 
     setTheme(nextTheme)
   }
@@ -50,19 +44,11 @@ export default function ThemeToggle({
       "
     >
       <span className="dark:hidden">
-        <MoonIcon
-          size={22}
-          weight="duotone"
-          aria-hidden="true"
-        />
+        <MoonIcon size={22} weight="duotone" aria-hidden="true" />
       </span>
 
       <span className="hidden dark:block text-white">
-        <SunIcon
-          size={22}
-          weight="duotone"
-          aria-hidden="true"
-        />
+        <SunIcon size={22} weight="duotone" aria-hidden="true" />
       </span>
     </button>
   )
