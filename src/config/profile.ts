@@ -7,6 +7,8 @@ export const profile = {
 
   links: {
     github: 'https://github.com/georginm',
+    linkedin: 'https://www.linkedin.com/in/georginis-nascimento/',
+    portfolioRepository: 'https://github.com/georginm/professional-portfolio',
   },
 
   resume: {
