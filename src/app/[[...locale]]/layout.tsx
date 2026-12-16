@@ -9,11 +9,7 @@ import '@/app/globals.css'
 import { inter, montserrat } from '@/config/fonts'
 import { profile } from '@/config/profile'
 
-import {
-  siteUrl,
-  isIndexable,
-  getLocaleUrl,
-} from '@/config/site'
+import { siteUrl, isIndexable, getLocaleUrl } from '@/config/site'
 
 import {
   getHtmlLang,
@@ -79,9 +75,7 @@ export async function generateMetadata({
       title,
       description,
       locale: locale === 'pt' ? 'pt_BR' : 'en_US',
-      alternateLocale: [
-        locale === 'pt' ? 'en_US' : 'pt_BR',
-      ],
+      alternateLocale: [locale === 'pt' ? 'en_US' : 'pt_BR'],
     },
   }
 }
@@ -103,9 +97,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body
-        className={`${inter.variable} ${montserrat.variable}`}
-      >
+      <body className={`${inter.variable} ${montserrat.variable}`}>
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"

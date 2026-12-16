@@ -2,40 +2,66 @@
 
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import Link from 'next/link'
-import { useState, type ReactNode } from 'react'
+
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import Container from '@/components/layout/Container'
 import ThemeToggle from '@/components/theme/ThemeToggle'
 
 import { profile } from '@/config/profile'
+import { getNavigationItems } from '@/config/navigation'
 
 import {
+  getAlternativeLocale,
+  getHtmlLang,
   getLocalePath,
-  getNavigationItems,
-} from '@/config/navigation'
+  type Locale,
+} from '@/i18n/config'
 
-import type { Locale } from '@/i18n/config'
-import type { Dictionary } from '@/i18n/types'
 import { setLocalePreference } from '@/i18n/preferences'
+import type { Dictionary } from '@/i18n/types'
 
 type NavbarProps = Readonly<{
-  dictionary: Dictionary
+  navigation: Dictionary['navigation']
+  theme: Dictionary['theme']
   locale: Locale
 }>
 
 export default function Navbar({
-  dictionary,
+  navigation,
+  theme,
   locale,
 }: NavbarProps): ReactNode {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] =
-    useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-  const navigationItems = getNavigationItems(
-    dictionary.navigation,
-  )
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
-  const alternativeLocale: Locale =
-    locale === 'pt' ? 'en' : 'pt'
+  const navigationItems = getNavigationItems(navigation)
+
+  const alternativeLocale = getAlternativeLocale(locale)
+
+  useEffect((): (() => void) | undefined => {
+    if (!isMobileMenuOpen) {
+      return
+    }
+
+    function handleKeyDown(event: KeyboardEvent): void {
+      if (event.key !== 'Escape') {
+        return
+      }
+
+      event.preventDefault()
+
+      setIsMobileMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+
+    return (): void => {
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isMobileMenuOpen])
 
   function toggleMobileMenu(): void {
     setIsMobileMenuOpen((current) => !current)
@@ -67,6 +93,7 @@ export default function Navbar({
         >
           <Link
             href={getLocalePath(locale)}
+            aria-label={`${profile.shortName} — ${navigation.home}`}
             onClick={closeMobileMenu}
             className="
               shrink-0 font-heading text-lg
@@ -74,13 +101,13 @@ export default function Navbar({
             "
           >
             {profile.shortName}
-            <span className="text-primary">.</span>
+            <span aria-hidden="true" className="text-primary">
+              .
+            </span>
           </Link>
 
           <nav
-            aria-label={
-              dictionary.navigation.accessibilityLabel
-            }
+            aria-label={navigation.accessibilityLabel}
             className="hidden items-center gap-6 lg:flex"
           >
             {navigationItems.map((item) => (
@@ -101,8 +128,9 @@ export default function Navbar({
           <div className="flex items-center gap-2">
             <Link
               href={getLocalePath(alternativeLocale)}
-              aria-label={dictionary.navigation.language}
-              title={dictionary.navigation.language}
+              hrefLang={getHtmlLang(alternativeLocale)}
+              aria-label={navigation.language}
+              title={navigation.language}
               onClick={handleLocaleChange}
               className="
                 flex h-11 min-w-11 items-center
@@ -114,16 +142,15 @@ export default function Navbar({
               {alternativeLocale.toUpperCase()}
             </Link>
 
-            <ThemeToggle labels={dictionary.theme} />
+            <ThemeToggle labels={theme} />
 
             <button
+              ref={menuButtonRef}
               type="button"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={
-                isMobileMenuOpen
-                  ? dictionary.navigation.closeMenu
-                  : dictionary.navigation.openMenu
+                isMobileMenuOpen ? navigation.closeMenu : navigation.openMenu
               }
               onClick={toggleMobileMenu}
               className="
@@ -143,9 +170,7 @@ export default function Navbar({
 
         <nav
           id="mobile-navigation"
-          aria-label={
-            dictionary.navigation.accessibilityLabel
-          }
+          aria-label={navigation.accessibilityLabel}
           hidden={!isMobileMenuOpen}
           className="border-t border-border/40 py-4 lg:hidden"
         >

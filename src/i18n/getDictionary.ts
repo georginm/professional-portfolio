@@ -1,10 +1,7 @@
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/types'
 
-const dictionaries: Record<
-  Locale,
-  () => Promise<Dictionary>
-> = {
+const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   pt: async () =>
     import('@/i18n/dictionaries/pt').then(
       (module): Dictionary => module.default,
@@ -16,8 +13,6 @@ const dictionaries: Record<
     ),
 }
 
-export async function getDictionary(
-  locale: Locale,
-): Promise<Dictionary> {
+export async function getDictionary(locale: Locale): Promise<Dictionary> {
   return dictionaries[locale]()
 }

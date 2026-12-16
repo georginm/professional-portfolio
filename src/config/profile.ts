@@ -3,13 +3,7 @@ export const profile = {
   shortName: 'Georginis',
   yearsOfExperience: '6+',
 
-  coreTechnologies: [
-    'Node.js',
-    'TypeScript',
-    'React',
-    'Next.js',
-    'AWS',
-  ],
+  coreTechnologies: ['Node.js', 'TypeScript', 'React', 'Next.js', 'AWS'],
 
   links: {
     github: 'https://github.com/georginm',

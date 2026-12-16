@@ -13,10 +13,11 @@ const dictionary = {
     caseStudies: 'Estudos de caso',
     projects: 'Projetos',
     contact: 'Contato',
-    language: 'Alterar idioma',
+    language: 'EN — Visualizar em inglês',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     accessibilityLabel: 'Navegação principal',
+    skipToContent: 'Ir para o conteúdo principal',
   },
 
   theme: {
