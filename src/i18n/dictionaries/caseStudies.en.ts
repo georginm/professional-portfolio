@@ -56,7 +56,7 @@ const caseStudies = {
       contribution:
         'I proposed and developed a full stack MVP using Asterisk Realtime, including MariaDB data modeling, migrations, Node.js and AdonisJS APIs, and React administrative interfaces for extensions, queues, and users.',
       outcome:
-        'The MVP was approved by company directors. Centralized configuration was a proposed architectural improvement; production deployment and operational gains were not confirmed.',
+        'The MVP was approved by company directors, validating the proposed architectural improvement. I left the company before the production rollout was completed, which prevented me from accurately measuring the resulting operational gains.',
       highlight: 'Approved MVP',
       highlightDetail: 'Proposal approved by company directors',
       flow: [

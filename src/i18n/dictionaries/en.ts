@@ -90,6 +90,8 @@ const dictionary = {
     title: 'Technical skills',
     description:
       'Technologies, tools, and engineering practices used throughout my professional experience.',
+    coreStack: 'Core stack',
+    professionalSkills: 'Professional experience',
     groups: {
       backend: 'Backend',
       frontend: 'Frontend',

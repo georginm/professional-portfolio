@@ -90,6 +90,8 @@ const dictionary = {
     title: 'Competências técnicas',
     description:
       'Tecnologias, ferramentas e práticas de engenharia utilizadas ao longo da minha experiência profissional.',
+    coreStack: 'Stack principal',
+    professionalSkills: 'Experiência profissional',
     groups: {
       backend: 'Backend',
       frontend: 'Frontend',

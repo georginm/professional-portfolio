@@ -87,6 +87,8 @@ export type Dictionary = Readonly<{
   skills: {
     title: string
     description: string
+    coreStack: string
+    professionalSkills: string
     groups: Record<SkillGroup, string>
     personalProjects: string
     currentlyLearning: string

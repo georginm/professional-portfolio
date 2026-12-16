@@ -56,7 +56,7 @@ const caseStudies = {
       contribution:
         'Propus e desenvolvi um MVP Full Stack baseado em Asterisk Realtime, incluindo modelagem do banco MariaDB, migrations, APIs com Node.js e AdonisJS e interfaces administrativas em React para gerenciar ramais, filas e usuários.',
       outcome:
-        'O MVP foi aprovado pela diretoria. A centralização era uma proposta de evolução arquitetural; a implantação em produção e os ganhos operacionais não foram confirmados.',
+  'O MVP foi aprovado pela diretoria, validando a proposta de evolução arquitetural. Minha saída da empresa ocorreu antes da conclusão da implantação em produção, o que impossibilitou a mensuração precisa dos ganhos operacionais decorrentes da solução.',
       highlight: 'MVP aprovado',
       highlightDetail: 'Validação da proposta pela diretoria',
       flow: [
