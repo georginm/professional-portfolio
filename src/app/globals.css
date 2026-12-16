@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  /* Brand colors */
+  --color-primary: #0b84f3;
+  --color-navy: #071b3f;
+  --color-cyan: #19cff3;
+
+  --color-action: #0870d1;
+  --color-action-hover: #0868c5;
+
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-montserrat);
+
+  /* Radius */
+  --radius-button: 12px;
+  --radius-card: 16px;
+}
+
+:root {
+  /* Light theme */
+  --background: #f8fbff;
+  --surface: #eaf4ff;
+  --foreground: #071b3f;
+  --muted: #405779;
+  --accent: #0868c5;
+  --border: #b9cbe3;
+
+  /* Layout */
+  --content-max-width: 1200px;
+
+  --gutter-desktop: 48px;
+  --gutter-tablet: 32px;
+  --gutter-mobile: 20px;
+
+  --section-spacing-desktop: 120px;
+  --section-spacing-tablet: 80px;
+  --section-spacing-mobile: 64px;
+
+  color-scheme: light;
+}
+
+/*
+ * Dark theme colors will be defined after we approve
+ * the dark palette for the GNTI.
+ */
+[data-theme="dark"] {
+  --background: #071b3f;
+  --surface: #405779;
+  --foreground: #f8fbff;
+  --muted: #d4e2f3;
+  --accent: #72e4fa;
+  --border: #b9cbe3;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .problem-accordion {
+      interpolate-size: allow-keywords;
+    }
+
+    .problem-accordion::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 300ms ease-in-out,
+        content-visibility 300ms allow-discrete;
+    }
+
+    .problem-accordion[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+section[id] {
+  scroll-margin-top: 104px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
