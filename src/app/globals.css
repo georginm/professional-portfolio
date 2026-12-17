@@ -139,7 +139,11 @@
 @media (hover: hover) {
   .interactive-card:hover {
     border-color: color-mix(in oklab, var(--accent) 60%, transparent);
-    background-color: color-mix(in oklab, var(--surface) 30%, var(--background));
+    background-color: color-mix(
+      in oklab,
+      var(--surface) 30%,
+      var(--background)
+    );
     box-shadow:
       0 10px 15px -3px rgb(7 27 63 / 10%),
       0 4px 6px -4px rgb(7 27 63 / 10%);
