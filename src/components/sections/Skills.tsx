@@ -42,7 +42,7 @@ const groupIcons: Record<SkillListProps['icon'], string> = {
 
 function SkillList({ title, skills, icon }: SkillListProps): ReactNode {
   return (
-    <div className="h-full rounded-card border border-border/60 p-5 md:p-6">
+    <div className="interactive-card h-full rounded-card border border-border/60 p-5 md:p-6">
       <div className="flex items-center gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface text-accent">
           <svg
@@ -92,7 +92,7 @@ export default function Skills({ dictionary }: SkillsProps): ReactNode {
           {profile.coreTechnologies.map((technology) => (
             <li
               key={technology}
-              className="flex min-w-0 flex-col items-center gap-3 rounded-card border border-border/60 bg-surface p-4 text-center transition-colors hover:border-accent/60 motion-reduce:transition-none md:p-6"
+              className="interactive-card interactive-card-surface flex min-w-0 flex-col items-center gap-3 rounded-card border border-border/60 bg-surface p-4 text-center md:p-6"
             >
               <span className="grid size-16 place-items-center rounded-xl bg-white p-3">
                 <Image

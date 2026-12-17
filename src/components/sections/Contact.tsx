@@ -38,11 +38,15 @@ function ContactChannel({
   return (
     <a
       href={href}
-      className={`flex min-h-14 min-w-0 items-center gap-3 rounded-button border px-4 py-3 text-sm font-semibold transition-colors motion-reduce:transition-none ${style}`}
+      className={`interactive-card-action group flex min-h-14 min-w-0 items-center gap-3 rounded-button border px-4 py-3 text-sm font-semibold ${style}`}
     >
       {icon}
       <span className="flex-1">{label}</span>
-      <ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
+      <ArrowUpRight
+        aria-hidden="true"
+        size={16}
+        className="shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
+      />
     </a>
   )
 }
@@ -90,7 +94,7 @@ export default function Contact({ dictionary }: ContactProps): ReactNode {
     <Section id="contact" title={dictionary.title} animateContent={false}>
       <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
         <Reveal className="h-full min-w-0">
-          <div className="flex h-full flex-col justify-between gap-6 rounded-card border border-border/60 p-5 md:p-8">
+          <div className="interactive-card flex h-full flex-col justify-between gap-6 rounded-card border border-border/60 p-5 md:p-8">
             <p className="max-w-2xl text-lg leading-relaxed text-muted">
               {dictionary.description}
             </p>
@@ -104,7 +108,7 @@ export default function Contact({ dictionary }: ContactProps): ReactNode {
           </div>
         </Reveal>
         <Reveal className="h-full min-w-0">
-          <div className="flex h-full flex-col rounded-card border border-border/60 bg-surface p-5 md:p-8">
+          <div className="interactive-card interactive-card-surface flex h-full flex-col rounded-card border border-border/60 bg-surface p-5 md:p-8">
             <h3 className="font-heading text-lg font-semibold">
               {dictionary.resumeTitle}
             </h3>
@@ -117,7 +121,7 @@ export default function Contact({ dictionary }: ContactProps): ReactNode {
                   <a
                     href={resume.href}
                     download
-                    className="flex min-h-14 items-center gap-3 rounded-button border border-border/60 bg-background px-4 py-3 text-sm font-semibold text-accent transition-colors hover:border-accent/60 motion-reduce:transition-none"
+                    className="interactive-card-action group flex min-h-14 items-center gap-3 rounded-button border border-border/60 bg-background px-4 py-3 text-sm font-semibold text-accent hover:border-accent/60 hover:bg-surface/30"
                   >
                     <FilePdf
                       aria-hidden="true"
@@ -128,7 +132,7 @@ export default function Contact({ dictionary }: ContactProps): ReactNode {
                     <DownloadSimple
                       aria-hidden="true"
                       size={20}
-                      className="shrink-0"
+                      className="shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-y-0.5 motion-reduce:transition-none"
                     />
                   </a>
                 </li>

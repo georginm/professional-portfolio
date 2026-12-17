@@ -38,7 +38,7 @@ export default function Experience({
               <Reveal>
                 <article
                   aria-labelledby={titleId}
-                  className="grid min-w-0 gap-6 rounded-card border border-border/50 p-5 transition-colors duration-300 hover:border-accent/60 motion-reduce:transition-none sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10 lg:p-8"
+                  className="interactive-card grid min-w-0 gap-6 rounded-card border border-border/50 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10 lg:p-8"
                 >
                   <header className="min-w-0">
                     <div className="flex items-start gap-4 lg:flex-col lg:gap-5">

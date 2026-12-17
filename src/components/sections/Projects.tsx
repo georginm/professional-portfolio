@@ -19,7 +19,7 @@ function ProjectCard({ project, dictionary }: ProjectCardProps): ReactNode {
     project.category === 'learning' ? dictionary.learningStatus : content.status
 
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-card border border-border/60 p-6 md:p-8">
+    <article className="interactive-card group flex h-full min-w-0 flex-col rounded-card border border-border/60 p-6 md:p-8">
       <h4 className="font-heading text-xl font-bold">{project.name}</h4>
       {status && (
         <p
@@ -47,7 +47,10 @@ function ProjectCard({ project, dictionary }: ProjectCardProps): ReactNode {
         className="mt-6 inline-flex min-h-11 items-center self-start font-semibold text-accent underline-offset-4 hover:underline"
       >
         {content.linkLabel}
-        <span aria-hidden="true" className="ml-2">
+        <span
+          aria-hidden="true"
+          className="ml-2 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
+        >
           ↗
         </span>
       </a>
