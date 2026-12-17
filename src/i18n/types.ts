@@ -98,7 +98,14 @@ export type Dictionary = Readonly<{
   projects: {
     title: string
     description: string
-    entries: Record<ProjectId, { description: string; linkLabel: string }>
+    currentTitle: string
+    learningTitle: string
+    learningDescription: string
+    learningStatus: string
+    entries: Record<
+      ProjectId,
+      { description: string; linkLabel: string; status?: string }
+    >
   }
   contact: {
     title: string

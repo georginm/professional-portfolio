@@ -107,13 +107,40 @@ const dictionary = {
   },
 
   projects: {
-    title: 'Personal projects',
+    title: 'Projects',
     description:
-      'Independent projects that demonstrate my approach to building and delivering software.',
+      'Independent projects and practical learning exercises that demonstrate my technical growth and approach to software development.',
+    currentTitle: 'Current projects',
+    learningTitle: 'Learning projects',
+    learningDescription:
+      'Projects developed earlier in my career to deepen my technical knowledge. They are preserved as learning records, are no longer actively maintained, and do not represent up-to-date production applications.',
+    learningStatus: 'No active maintenance',
     entries: {
+      asteriskRealtime: {
+        status: 'In development',
+        description:
+          'VoIP telephony platform built with Asterisk Realtime, dynamic PJSIP extension and queue configuration, MariaDB, ODBC, and Docker Compose. The current infrastructure supports calls and queue agent management. The next milestone plans an event-driven integration with Node.js, AWS, and a React dashboard.',
+        linkLabel: 'View source code',
+      },
       portfolio: {
+        status: 'Published',
         description:
           'This professional portfolio, built with static rendering, internationalization, theme preferences, automated tests, and continuous validation through GitHub Actions.',
+        linkLabel: 'View source code',
+      },
+      boleto: {
+        description:
+          'A learning-focused REST API for parsing Brazilian bank payment slips and collection documents, with check digit algorithms, barcode reconstruction, amount and due date extraction, and unit tests.',
+        linkLabel: 'View source code',
+      },
+      sales: {
+        description:
+          'A learning-focused REST API for managing customers, products, orders, inventory, and users, with JWT authentication, Redis caching and rate limiting, relational persistence, and AWS S3 and SES integrations.',
+        linkLabel: 'View source code',
+      },
+      rentx: {
+        description:
+          'A vehicle rental API learning project covering reservations and availability, authentication, dependency injection, persistence abstractions, and unit and integration tests.',
         linkLabel: 'View source code',
       },
     },

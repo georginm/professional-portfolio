@@ -107,13 +107,40 @@ const dictionary = {
   },
 
   projects: {
-    title: 'Projetos pessoais',
+    title: 'Projetos',
     description:
-      'Projetos próprios que demonstram minha abordagem ao desenvolvimento e à entrega de software.',
+      'Projetos autorais e estudos práticos que demonstram minha evolução técnica e minha abordagem ao desenvolvimento de software.',
+    currentTitle: 'Projetos atuais',
+    learningTitle: 'Projetos de estudo',
+    learningDescription:
+      'Projetos desenvolvidos em etapas anteriores da minha carreira para aprofundar conhecimentos técnicos. São registros de aprendizado, sem manutenção ativa, e não representam aplicações atualizadas para produção.',
+    learningStatus: 'Sem manutenção ativa',
     entries: {
+      asteriskRealtime: {
+        status: 'Em desenvolvimento',
+        description:
+          'Plataforma de telefonia VoIP com Asterisk Realtime, configuração dinâmica de ramais PJSIP e filas de atendimento, utilizando MariaDB, ODBC e Docker Compose. A infraestrutura já permite chamadas e gerenciamento de agentes em filas. A próxima etapa prevê integração orientada a eventos com Node.js, AWS e um dashboard React.',
+        linkLabel: 'Ver código-fonte',
+      },
       portfolio: {
+        status: 'Publicado',
         description:
           'Este portfólio profissional, construído com renderização estática, internacionalização, preferência de tema, testes automatizados e validações contínuas no GitHub Actions.',
+        linkLabel: 'Ver código-fonte',
+      },
+      boleto: {
+        description:
+          'API REST de estudo para interpretação de linhas digitáveis de boletos bancários e documentos de arrecadação, com algoritmos de dígitos verificadores, reconstrução de códigos de barras, extração de valor e vencimento e testes unitários.',
+        linkLabel: 'Ver código-fonte',
+      },
+      sales: {
+        description:
+          'API REST de estudo para gerenciamento de clientes, produtos, pedidos, estoque e usuários, com autenticação JWT, cache e limitação de requisições com Redis, persistência relacional e integrações com AWS S3 e SES.',
+        linkLabel: 'Ver código-fonte',
+      },
+      rentx: {
+        description:
+          'Projeto de estudo de uma API de locação de veículos, com gerenciamento de reservas e disponibilidade, autenticação, injeção de dependências, abstrações de persistência e testes unitários e de integração.',
         linkLabel: 'Ver código-fonte',
       },
     },
