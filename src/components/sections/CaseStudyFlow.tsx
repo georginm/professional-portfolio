@@ -38,7 +38,7 @@ export default function CaseStudyFlow({
                   : 'border-border/60 bg-background text-foreground'
               }`}
             >
-              <span aria-hidden="true" className="font-mono text-xs opacity-80">
+              <span aria-hidden="true" className="font-mono text-xs">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span>{step}</span>
