@@ -27,7 +27,7 @@ function FeaturedCaseStudy({
   return (
     <article
       aria-labelledby={titleId}
-      className="min-w-0 rounded-card border border-border/60 p-5 transition-colors hover:border-accent/60 motion-reduce:transition-none md:p-8"
+      className="interactive-card min-w-0 rounded-card border border-border/60 p-5 md:p-8"
     >
       <p className="text-sm font-semibold text-accent">{study.company}</p>
       <h3

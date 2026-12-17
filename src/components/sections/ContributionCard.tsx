@@ -18,7 +18,7 @@ export default function ContributionCard({
   return (
     <article
       aria-labelledby={titleId}
-      className="flex min-w-0 flex-1 flex-col rounded-card border border-border/60 bg-background p-5 transition-colors hover:border-accent/60 motion-reduce:transition-none md:p-6"
+      className="interactive-card flex min-w-0 flex-1 flex-col rounded-card border border-border/60 bg-background p-5 md:p-6"
     >
       <p className="text-xs font-semibold tracking-wide text-accent">
         {study.company}

@@ -123,3 +123,53 @@
     animation-delay: 110ms;
   }
 }
+
+/* Shared hover treatment for portfolio cards and their nested controls. */
+.interactive-card,
+.interactive-card-action {
+  transition-property: background-color, border-color, box-shadow, translate;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-card:focus-within {
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+@media (hover: hover) {
+  .interactive-card:hover {
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    background-color: color-mix(in oklab, var(--surface) 30%, var(--background));
+    box-shadow:
+      0 10px 15px -3px rgb(7 27 63 / 10%),
+      0 4px 6px -4px rgb(7 27 63 / 10%);
+  }
+
+  .interactive-card-surface:hover {
+    background-color: color-mix(in oklab, var(--surface) 92%, var(--accent));
+  }
+
+  [data-theme='dark'] .interactive-card:hover {
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 25%),
+      0 4px 6px -4px rgb(0 0 0 / 25%);
+  }
+
+  /* Nested links get their own feedback without doubling the card lift. */
+  .interactive-card-action:hover {
+    box-shadow: 0 4px 10px rgb(7 27 63 / 12%);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interactive-card:hover {
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card,
+  .interactive-card-action {
+    transition: none;
+  }
+}

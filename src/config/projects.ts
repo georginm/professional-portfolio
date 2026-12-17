@@ -2,13 +2,6 @@ import { profile } from './profile'
 
 export const projects = [
   {
-    id: 'asteriskRealtime',
-    category: 'current',
-    name: 'Asterisk Realtime Queue Platform',
-    href: 'https://github.com/georginm/asterisk-realtime-queue-dashboard',
-    technologies: ['Asterisk', 'PJSIP', 'MariaDB', 'ODBC', 'Docker Compose'],
-  },
-  {
     id: 'portfolio',
     category: 'current',
     name: 'Professional Portfolio',
@@ -20,6 +13,13 @@ export const projects = [
       'Vitest',
       'GitHub Actions',
     ],
+  },
+  {
+    id: 'asteriskRealtime',
+    category: 'current',
+    name: 'Asterisk Realtime Queue Platform',
+    href: 'https://github.com/georginm/asterisk-realtime-queue-dashboard',
+    technologies: ['Asterisk', 'PJSIP', 'MariaDB', 'ODBC', 'Docker Compose'],
   },
   {
     id: 'boleto',

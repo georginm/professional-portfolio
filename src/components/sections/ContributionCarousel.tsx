@@ -152,7 +152,7 @@ export default function ContributionCarousel({
         aria-describedby={hintId}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="mt-6 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 motion-reduce:scroll-auto"
+        className="-mx-2 mt-4 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-2 scroll-smooth px-2 pb-5 pt-2 motion-reduce:scroll-auto"
       >
         {children}
       </ul>
