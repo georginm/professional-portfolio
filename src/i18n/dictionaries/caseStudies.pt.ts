@@ -22,7 +22,7 @@ const caseStudies = {
       contribution:
         'Participei do desenho e da implementação da migração para workflows serverless assíncronos. Adaptamos uma orquestração existente para separar o processamento em etapas executadas por Lambdas, persistir estados intermediários e tratar falhas com retentativas e notificações.',
       outcome:
-        'Em um teste de carga, o fluxo processou 20 milhões de registros em 30 a 40 minutos. A divisão em etapas também facilitou identificar falhas e acompanhar o progresso.',
+        'A nova arquitetura permitiu processar grandes volumes de dados e acompanhar individualmente as etapas de execução, facilitando a identificação de falhas e o reprocessamento. Foi realizado um teste de carga com 20 milhões de registros para avaliar a capacidade de crescimento da solução.',
       highlight: '20 milhões',
       highlightDetail: 'Registros em teste de carga',
       flow: [

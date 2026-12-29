@@ -22,7 +22,7 @@ const caseStudies = {
       contribution:
         'I contributed to designing and implementing the migration to asynchronous serverless workflows. We adapted an existing orchestration mechanism to separate processing into Lambda stages, persist intermediate state, and handle failures through retries and notifications.',
       outcome:
-        'In a load test, the workflow processed 20 million records in 30–40 minutes. Breaking the work into stages also made it easier to track progress and identify failures.',
+        'The new architecture supported large-scale data processing and provided visibility into individual execution stages, making failures easier to identify and failed operations easier to reprocess. A load test involving 20 million records was conducted to assess the solution’s ability to handle growing data volumes.',
       highlight: '20 million',
       highlightDetail: 'Records in a load test',
       flow: [
