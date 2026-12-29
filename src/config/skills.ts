@@ -66,6 +66,12 @@ export const skillGroups = {
 
 export type SkillGroup = keyof typeof skillGroups
 
-export const personalProjectSkills = ['NestJS', 'Apache Kafka'] as const
+export const personalProjectSkills = [
+  'Python',
+  'Asterisk AMI',
+  'pytest',
+  'NestJS',
+  'Apache Kafka',
+] as const
 
 export const learningSkills = ['RabbitMQ'] as const

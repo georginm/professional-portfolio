@@ -22,7 +22,7 @@ const caseStudies = {
       contribution:
         'Participei do desenho e da implementação da migração para workflows serverless assíncronos. Adaptamos uma orquestração existente para separar o processamento em etapas executadas por Lambdas, persistir estados intermediários e tratar falhas com retentativas e notificações.',
       outcome:
-        'A nova arquitetura viabilizou o processamento de volumes de milhões de registros e tornou as etapas mais fáceis de monitorar. Um teste de carga com 20 milhões de registros foi realizado para avaliar a capacidade de crescimento; não se trata de volume de produção nem de capacidade máxima comprovada.',
+        'Em um teste de carga, o fluxo processou 20 milhões de registros em 30 a 40 minutos. A divisão em etapas também facilitou identificar falhas e acompanhar o progresso.',
       highlight: '20 milhões',
       highlightDetail: 'Registros em teste de carga',
       flow: [
@@ -56,7 +56,7 @@ const caseStudies = {
       contribution:
         'Propus e desenvolvi um MVP Full Stack baseado em Asterisk Realtime, incluindo modelagem do banco MariaDB, migrations, APIs com Node.js e AdonisJS e interfaces administrativas em React para gerenciar ramais, filas e usuários.',
       outcome:
-        'O MVP foi aprovado pela diretoria, validando a proposta de evolução arquitetural. Minha saída da empresa ocorreu antes da conclusão da implantação em produção, o que impossibilitou a mensuração precisa dos ganhos operacionais decorrentes da solução.',
+        'A diretoria aprovou o MVP. Minha participação terminou antes da conclusão da implantação em produção.',
       highlight: 'MVP aprovado',
       highlightDetail: 'Validação da proposta pela diretoria',
       flow: [
@@ -180,20 +180,20 @@ const caseStudies = {
     'ivr-development': {
       title: 'Desenvolvimento e evolução de URAs',
       context:
-        'A operação de atendimento utilizava URAs, filas, ramais e trunks SIP.',
+        'A operação recebia cerca de 2.500 chamadas diárias e atendia diferentes departamentos com URAs, filas e ramais SIP.',
       contribution:
-        'Desenvolvi uma URA para o setor de frotas, evoluí menus e funcionalidades de URAs existentes e mantive configurações de telefonia.',
+        'Criei uma URA para o setor de frotas e ampliei os menus de URAs existentes. Cada URA tinha um script de entrada em PHP acionado via AGI e consultava os dados necessários para decidir o próximo passo da chamada.',
       outcome:
-        'Contribuí para a evolução dos fluxos de atendimento em uma operação de aproximadamente 5 mil chamadas diárias (estimativa).',
-      highlight: '~5 mil chamadas/dia',
-      highlightDetail: 'Escala estimada da operação, não volume individual',
+        'O setor de frotas passou a contar com um fluxo próprio de atendimento telefônico.',
+      highlight: '~2.500 chamadas/dia',
+      highlightDetail: 'Volume diário estimado da operação',
     },
     'call-recording': {
       title: 'Correção de gravações duplicadas',
       context:
         'Transferências de chamadas podiam iniciar gravações redundantes durante um mesmo atendimento.',
       contribution:
-        'Investiguei a lógica de gravação e ajustei o comportamento após validar o requisito com o coordenador.',
+        'Comparei os arquivos pelo UniqueID do canal e rastreei o fluxo entre o dialplan e as URAs. Encontrei pontos que iniciavam o MixMonitor novamente para a mesma chamada e removi as ativações redundantes.',
       outcome:
         'Eliminei as gravações redundantes nesse fluxo, preservando uma gravação integral por atendimento.',
       highlight: 'Uma gravação por atendimento',
@@ -206,7 +206,7 @@ const caseStudies = {
       contribution:
         'Desenvolvi funcionalidades backend e consultas de chamadas, disponibilizando informações de atendimento para dashboards do frontend.',
       outcome:
-        'Contribuí para o acesso a dados operacionais pela plataforma existente, sem atribuir a mim a autoria dos dashboards.',
+        'Os painéis de atendimento passaram a exibir os dados de chamadas fornecidos pelas APIs.',
       highlight: 'Indicadores operacionais',
       highlightDetail: 'APIs e consultas de chamadas',
     },

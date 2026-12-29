@@ -41,9 +41,9 @@ const dictionary = {
   about: {
     title: 'Sobre mim',
     paragraphs: [
-      'Sou engenheiro de software Full Stack com experiência profissional em tecnologia e desenvolvimento de software nos setores financeiro e de telecomunicações.',
-      'Minha atuação combina desenvolvimento backend e frontend, arquitetura de sistemas distribuídos, serviços em nuvem e processamento de dados. Tenho experiência em transformar requisitos de negócio em soluções confiáveis, escaláveis e sustentáveis.',
-      'Além da implementação, participo do desenho de soluções, decisões arquiteturais, revisões de código e compartilhamento de conhecimento com outros desenvolvedores.',
+      'Sou engenheiro de software Full Stack com experiência em fintech e telecomunicações. Trabalho principalmente com Node.js, TypeScript, React e AWS.',
+      'Na Ewally, ajudei a migrar o processamento de relatórios regulatórios para uma arquitetura orientada a eventos. Na Brisanet, desenvolvi soluções de telefonia que permitiam aos atendentes entrar em filas pelo próprio ramal.',
+      'Também participo de decisões de arquitetura, reviso código e ajudo desenvolvedores a conhecer os serviços e a infraestrutura do time.',
     ],
     educationLabel: 'Formação acadêmica',
     degree: 'Bacharelado em Tecnologia da Informação — UFERSA, 2023',
@@ -63,24 +63,24 @@ const dictionary = {
         role: 'Engenheiro de Software Full Stack — Pleno',
         industry: 'Fintech',
         description:
-          'Desenvolvimento e evolução de soluções financeiras, sistemas internos, plataformas administrativas, integrações e automação de processos.',
+          'Desenvolvo sistemas financeiros e ferramentas internas para equipes de operações e compliance.',
         highlights: [
-          'Desenvolvimento de aplicações backend e frontend utilizando arquiteturas serverless e orientadas a eventos.',
-          'Implementação e otimização de processos de geração de relatórios financeiros e regulatórios.',
-          'Desenvolvimento de integrações, bibliotecas compartilhadas e automações operacionais.',
-          'Participação em decisões arquiteturais, revisões de código e orientação técnica de desenvolvedores.',
+          'Participei da migração de relatórios para fluxos assíncronos com AWS Lambda, controle de estado no DynamoDB e processamento de arquivos no S3.',
+          'Liderei o desenvolvimento dos relatórios CADOC 4111 e 6309 até a entrega em produção.',
+          'Integrei APIs financeiras e automatizei consultas de dados para apoiar a análise de risco de clientes.',
+          'Reviso código, participo de decisões de arquitetura e apoio quem chega ao time.',
         ],
       },
       brisanet: {
         role: 'Desenvolvedor Full Stack — Júnior',
         industry: 'Telecomunicações',
         description:
-          'Desenvolvimento de sistemas de telefonia VoIP e aplicações utilizadas em operações de atendimento ao cliente.',
+          'Desenvolvi sistemas de telefonia e atendimento para uma operação com cerca de 2.500 chamadas por dia.',
         highlights: [
-          'Desenvolvimento e manutenção de soluções de telefonia utilizando Asterisk, PHP e AGI.',
-          'Implementação de funcionalidades em plataformas administrativas e de atendimento.',
-          'Idealização e desenvolvimento de um MVP para gerenciamento centralizado de configurações de telefonia.',
-          'Implementação de soluções de contingência para continuidade operacional.',
+          'Desenvolvi e mantive URAs dinâmicas em PHP integradas ao Asterisk via AGI.',
+          'Implementei login pelo ramal, pausas e saída das filas de atendimento.',
+          'Usei o UniqueID do canal para rastrear gravações duplicadas e removi chamadas redundantes ao MixMonitor.',
+          'Propus e desenvolvi um MVP com Asterisk Realtime, Node.js e React para centralizar a gestão de ramais e filas.',
         ],
       },
     },
@@ -119,7 +119,7 @@ const dictionary = {
       asteriskRealtime: {
         status: 'Em desenvolvimento',
         description:
-          'Plataforma de telefonia VoIP com Asterisk Realtime, configuração dinâmica de ramais PJSIP e filas de atendimento, utilizando MariaDB, ODBC e Docker Compose. A infraestrutura já permite chamadas e gerenciamento de agentes em filas. A próxima etapa prevê integração orientada a eventos com Node.js, AWS e um dashboard React.',
+          'Montei uma fila de suporte com dois ramais SIP e configuração via MariaDB. Desenvolvi um cliente AMI em Python que autentica no Asterisk e consulta chamadas em espera e agentes. A suíte inclui testes com um servidor TCP simulado. Planejo separar os serviços no Kubernetes, centralizar os registros SIP no Kamailio e implementar um distribuidor automático de chamadas (ACD) com reserva de agentes.',
         linkLabel: 'Ver código-fonte',
       },
       portfolio: {

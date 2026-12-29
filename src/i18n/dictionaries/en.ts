@@ -41,9 +41,9 @@ const dictionary = {
   about: {
     title: 'About me',
     paragraphs: [
-      'I am a Full Stack Software Engineer with professional experience in technology and software development in the financial services and telecommunications industries.',
-      'My work combines backend and frontend development, distributed systems architecture, cloud services, and data processing. I have experience turning business requirements into reliable, scalable, and maintainable software solutions.',
-      'Beyond implementation, I contribute to solution design, architectural decisions, code reviews, and knowledge sharing with fellow engineers.',
+      'I’m a full-stack software engineer working across fintech and telecommunications. My main tools are Node.js, TypeScript, React and AWS.',
+      'At Ewally, I helped move regulatory reporting to an event-driven architecture. At Brisanet, I built a way for contact center agents to join queues directly from their phones.',
+      'I also contribute to architecture decisions, review code and help teammates get up to speed on services and infrastructure.',
     ],
     educationLabel: 'Education',
     degree: "Bachelor's Degree in Information Technology — UFERSA, 2023",
@@ -63,24 +63,24 @@ const dictionary = {
         role: 'Mid-level Full Stack Software Engineer',
         industry: 'Fintech',
         description:
-          'Development and evolution of financial solutions, internal systems, administrative platforms, integrations, and process automation.',
+          'I build financial systems and internal tools for operations and compliance teams.',
         highlights: [
-          'Developed backend and frontend applications using serverless and event-driven architectures.',
-          'Implemented and optimized financial and regulatory reporting workflows.',
-          'Developed integrations, shared libraries, and operational automation solutions.',
-          'Contributed to architectural decisions, code reviews, and technical guidance for fellow developers.',
+          'Helped migrate reporting to asynchronous AWS Lambda workflows, tracking progress in DynamoDB and processing files in S3.',
+          'Led development of CADOC 4111 and 6309 regulatory reports through production rollout.',
+          'Integrated financial APIs and automated data collection for customer risk assessments.',
+          'Review code, contribute to architecture decisions and onboard teammates.',
         ],
       },
       brisanet: {
         role: 'Junior Full Stack Developer',
         industry: 'Telecommunications',
         description:
-          'Development of VoIP telephony systems and applications supporting customer service operations.',
+          'Built telephony and agent tools for a contact center handling about 2,500 calls per day.',
         highlights: [
-          'Developed and maintained telephony solutions using Asterisk, PHP, and AGI.',
-          'Implemented features for administrative and customer service platforms.',
-          'Proposed and developed an MVP for centralized telephony configuration management.',
-          'Implemented contingency solutions to support operational continuity.',
+          'Built and maintained dynamic IVR flows in PHP using Asterisk and AGI.',
+          'Implemented phone-based queue login and controls for agents to pause or leave queues.',
+          'Traced duplicate recordings using the channel UniqueID and removed redundant MixMonitor calls.',
+          'Proposed and built an MVP with Asterisk Realtime, Node.js and React to manage extensions and queues centrally.',
         ],
       },
     },
@@ -119,7 +119,7 @@ const dictionary = {
       asteriskRealtime: {
         status: 'In development',
         description:
-          'VoIP telephony platform built with Asterisk Realtime, dynamic PJSIP extension and queue configuration, MariaDB, ODBC, and Docker Compose. The current infrastructure supports calls and queue agent management. The next milestone plans an event-driven integration with Node.js, AWS, and a React dashboard.',
+          'I set up a support queue with two SIP extensions and MariaDB-backed configuration. I built a Python AMI client that authenticates with Asterisk and reports waiting calls and queue members. Tests include a simulated TCP server. I plan to run the services in separate Kubernetes pods, centralize SIP registration in Kamailio and build an automatic call distributor (ACD) that reserves agents before routing calls.',
         linkLabel: 'View source code',
       },
       portfolio: {

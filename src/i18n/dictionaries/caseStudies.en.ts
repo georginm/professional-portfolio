@@ -22,7 +22,7 @@ const caseStudies = {
       contribution:
         'I contributed to designing and implementing the migration to asynchronous serverless workflows. We adapted an existing orchestration mechanism to separate processing into Lambda stages, persist intermediate state, and handle failures through retries and notifications.',
       outcome:
-        'The new architecture enabled processing of millions of records and made individual stages easier to monitor. A load test with 20 million records evaluated the ability to accommodate growth; this was not production volume or a verified maximum capacity.',
+        'In a load test, the workflow processed 20 million records in 30–40 minutes. Breaking the work into stages also made it easier to track progress and identify failures.',
       highlight: '20 million',
       highlightDetail: 'Records in a load test',
       flow: [
@@ -56,7 +56,7 @@ const caseStudies = {
       contribution:
         'I proposed and developed a full stack MVP using Asterisk Realtime, including MariaDB data modeling, migrations, Node.js and AdonisJS APIs, and React administrative interfaces for extensions, queues, and users.',
       outcome:
-        'The MVP was approved by company directors, validating the proposed architectural improvement. I left the company before the production rollout was completed, which prevented me from accurately measuring the resulting operational gains.',
+        'Company leadership approved the MVP. My involvement ended before the production rollout was complete.',
       highlight: 'Approved MVP',
       highlightDetail: 'Proposal approved by company directors',
       flow: [
@@ -178,20 +178,19 @@ const caseStudies = {
     'ivr-development': {
       title: 'IVR development and evolution',
       context:
-        'Customer service operations used IVRs, queues, extensions and SIP trunks.',
+        'The contact center handled about 2,500 calls a day across departments using IVRs, queues and SIP extensions.',
       contribution:
-        'I built an IVR for the internal fleet department, extended existing IVR menus and features, and maintained telephony configurations.',
-      outcome:
-        'I contributed to customer service workflows in an operation handling approximately 5,000 calls daily (estimate).',
-      highlight: '~5,000 calls/day',
-      highlightDetail: 'Estimated operational scale, not individual throughput',
+        'I built an IVR for the fleet department and extended existing menus. Each IVR used its own PHP entry script, invoked through AGI, to look up data and decide how to route the call.',
+      outcome: 'The fleet department gained a dedicated call flow.',
+      highlight: '~2,500 calls/day',
+      highlightDetail: 'Estimated daily volume across the contact center',
     },
     'call-recording': {
       title: 'Duplicate call recording fix',
       context:
         'Call transfers could trigger redundant recordings within a single customer interaction.',
       contribution:
-        'I investigated the recording logic and adjusted it after confirming the requirement with the coordinator.',
+        'I matched recordings by channel UniqueID and traced the call through the dialplan and IVRs. I found multiple points that started MixMonitor for the same call and removed the redundant invocations.',
       outcome:
         'I eliminated redundant recordings in that workflow while preserving a complete recording per interaction.',
       highlight: 'One recording per interaction',
@@ -204,7 +203,7 @@ const caseStudies = {
       contribution:
         'I built backend features and call queries, making customer service data available to frontend dashboards.',
       outcome:
-        'I contributed to operational data access through the existing platform.',
+        'The existing dashboards could display call data from these APIs.',
       highlight: 'Operational indicators',
       highlightDetail: 'Call queries and backend APIs',
     },
